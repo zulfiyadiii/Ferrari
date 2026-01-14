@@ -4,25 +4,20 @@ function upload_foto($File){
 	$hasil = array();
 	$message = '';
  
-	//File properties:
 	$FileName = $File['name'];
 	$TmpLocation = $File['tmp_name'];
 	$FileSize = $File['size'];
 
-	//Figure out what kind of file this is:
 	$FileExt = explode('.', $FileName);
 	$FileExt = strtolower(end($FileExt));
 
-	//Allowed files:
 	$Allowed = array('jpg', 'png', 'gif', 'jpeg');  
 
-	// Check file size
 	if ($FileSize > 500000) {
 		$message .= "Sorry, your file is too large, max 500KB. ";
 		$uploadOk = 0;
 	}
 
-	// Allow certain file formats
 	if(!in_array($FileExt, $Allowed)){
 		$message .= "Sorry, only JPG, JPEG, PNG & GIF files are allowed. ";
 		$uploadOk = 0; 
@@ -36,7 +31,12 @@ function upload_foto($File){
 	}else{
 		//Create new filename:
         $NewName = date("YmdHis"). '.' . $FileExt;
-        $UploadDestination = "IMG". $NewName; 
+        $uploadDir = "IMG/";
+        // buat folder jika belum ada (permissions default)
+        if (!is_dir($uploadDir)) {
+            mkdir($uploadDir, 0755, true);
+        }
+        $UploadDestination = $uploadDir . $NewName; 
 
 		if (move_uploaded_file($TmpLocation, $UploadDestination)) {
 			//echo "The file has been uploaded.";
@@ -46,8 +46,7 @@ function upload_foto($File){
 			$message .= "Sorry, there was an error uploading your file. ";
 			$hasil['status'] = false; 
 		}
-	}
-	
+	}	
 	$hasil['message'] = $message; 
 	return $hasil;
 }

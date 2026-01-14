@@ -66,6 +66,26 @@ CREATE TABLE `user` (
 INSERT INTO `user` (`id`, `username`, `password`, `foto`) VALUES
 (1, 'admin', 'e10adc3949ba59abbe56e057f20f883e', '');
 
+-- --------------------------------------------------------
+--
+-- Table structure for table `galeri`
+--
+
+CREATE TABLE `galeri` (
+  `id` int(11) NOT NULL,
+  `judul` text DEFAULT NULL,
+  `gambar` text DEFAULT NULL,
+  `tanggal` datetime DEFAULT NULL,
+  `username` varchar(50) DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
+
+--
+-- Dumping data for table `galeri`
+--
+
+INSERT INTO `galeri` (`id`, `judul`, `gambar`, `tanggal`, `username`) VALUES
+(1, 'Contoh Galeri 1', 'sample1.jpg', '2026-01-01 00:00:00', 'admin');
+
 --
 -- Indexes for dumped tables
 --

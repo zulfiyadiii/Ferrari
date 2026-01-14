@@ -1,3 +1,35 @@
+<?php
+if ((isset($_GET['front']) && $_GET['front'] == '1') || (isset($_POST['front']) && $_POST['front'] == '1')) {
+    include "koneksi.php";
+    $sql = "SELECT * FROM article ORDER BY tanggal DESC";
+    $res = $conn->query($sql);
+    if ($res && $res->num_rows > 0) {
+        echo '<div class="row row-cols-1 row-cols-md-3 g-4' . '">';
+        while ($row = $res->fetch_assoc()) {
+            $judul = htmlspecialchars($row['judul']);
+            $isi_snip = htmlspecialchars($row['isi']);
+            $isi_modal = nl2br(htmlspecialchars($row['isi']));
+            $tanggal = $row['tanggal'];
+            $username = $row['username'];
+            $file1 = 'img/' . $row['gambar'];
+            $file2 = 'IMG/' . $row['gambar'];
+            $file = (file_exists($file1)) ? $file1 : ((file_exists($file2)) ? $file2 : '');
+
+            echo '<div class="col">';
+            echo '<div class="card h-100">';
+            if ($file != '') { echo '<img src="' . $file . '" class="card-img-top"/>'; }
+            echo '<div class="card-body">';
+            echo '<h5 class="card-title">' . $judul . '</h5>';
+            echo '<p class="mb-1"><small class="text-muted">pada: ' . $tanggal . ' oleh: ' . $username . '</small></p>';
+            echo '<p>' . substr($isi_snip, 0, 120) . (strlen($isi_snip) > 120 ? '...' : '') . '</p>';
+            echo '</div></div></div>';
+        }
+        echo '</div>';
+    }
+    return;
+}
+?>
+
 <table class="table table-hover">
     <thead class="table-dark">
         <tr>
@@ -13,7 +45,7 @@
         include "koneksi.php";
 
         $hlm = (isset($_POST['hlm'])) ? $_POST['hlm'] : 1;
-        $limit = 3;
+        $limit = 4;
         $limit_start = ($hlm - 1) * $limit;
         $no = $limit_start + 1;
 
@@ -134,7 +166,7 @@ $total_records = $hasil1->num_rows;
     <ul class="pagination justify-content-end">
     <?php
         $jumlah_page = ceil($total_records / $limit);
-        $jumlah_number = 1; //jumlah halaman ke kanan dan kiri dari halaman yang aktif
+        $jumlah_number = 1;
         $start_number = ($hlm > $jumlah_number)? $hlm - $jumlah_number : 1;
         $end_number = ($hlm < ($jumlah_page - $jumlah_number))? $hlm + $jumlah_number : $jumlah_page;
 

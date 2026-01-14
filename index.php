@@ -150,46 +150,8 @@
       <div class="container">
         <h1 class="fw-bold display-4 pb-3 text-danger">Article</h1>
 
-        <div class="row row-cols-1 row-cols-md-3 g-4">
-          <div class="col">
-            <div class="card h-100">
-              <img
-                src="img/8a3fb8d6caa0ed2a05e19cb4207ec526.jpg"
-                class="card-img-top"
-              />
-              <div class="card-body">
-                <h5 class="card-title">Ferrari LaFerrari</h5>
-                <p>Supercar hybrid dengan mesin V12 & motor listrik.</p>
-              </div>
-            </div>
-          </div>
-
-          <div class="col">
-            <div class="card h-100">
-              <img
-                src="img/23f4b1f624fd31eaecf741803a9daadc.jpg"
-                class="card-img-top"
-              />
-              <div class="card-body">
-                <h5 class="card-title">Ferrari F40</h5>
-                <p>Mobil klasik legendaris dengan jiwa balap sejati.</p>
-              </div>
-            </div>
-          </div>
-
-          <div class="col">
-            <div class="card h-100">
-              <img
-                src="img/5fadc09e7063c61ded0285fbc038b8cd.jpg"
-                class="card-img-top"
-              />
-              <div class="card-body">
-                <h5 class="card-title">Ferrari F80</h5>
-                <p>Hypercar hybrid generasi baru dengan teknologi e-turbo.</p>
-              </div>
-            </div>
-          </div>
-        </div>
+        <?php $_GET['front']='1'; include 'article_data.php'; unset($_GET['front']); ?>
+      </div>
       </div>
     </section>
 
@@ -197,45 +159,32 @@
       <div class="container">
         <h1 class="fw-bold display-4 pb-3">Ferrari In Racing</h1>
 
-        <div id="carouselExample" class="carousel slide">
-          <div class="carousel-inner">
-            <div class="carousel-item active">
-              <img
-                src="img/198374be4b0a64809aa6cefcf7104e9e.jpg"
-                class="d-block w-100"
-              />
-            </div>
-            <div class="carousel-item">
-              <img
-                src="img/87a53e9879a8ca5103598b35a7b32b0a.jpg"
-                class="d-block w-100"
-              />
-            </div>
-            <div class="carousel-item">
-              <img
-                src="img/7f1be321cc09a65bfca09459802236ed.jpg"
-                class="d-block w-100"
-              />
-            </div>
-          </div>
-
-          <button
-            class="carousel-control-prev"
-            type="button"
-            data-bs-target="#carouselExample"
-            data-bs-slide="prev"
-          >
-            <span class="carousel-control-prev-icon"></span>
-          </button>
-          <button
-            class="carousel-control-next"
-            type="button"
-            data-bs-target="#carouselExample"
-            data-bs-slide="next"
-          >
-            <span class="carousel-control-next-icon"></span>
-          </button>
-        </div>
+            <?php
+            include 'koneksi.php';
+            $galeri = $conn->query("SELECT * FROM galeri ORDER BY tanggal DESC");
+            $items = '';
+            if ($galeri && $galeri->num_rows > 0) {
+                $first = true;
+                while ($row = $galeri->fetch_assoc()) {
+                    $file1 = 'img/' . $row['gambar'];
+                    $file2 = 'IMG/' . $row['gambar'];
+                    $file = (file_exists($file1)) ? $file1 : (file_exists($file2) ? $file2 : '');
+                    if ($file == '') continue;
+                    $active = $first ? ' active' : '';
+                    $first = false;
+                    $items .= '<div class="carousel-item'.$active.'">';
+                    $items .= '<img src="'.$file.'" class="d-block w-100"/>'; 
+                    $items .= '</div>';
+                }
+            }
+            if ($items != '') {
+                echo '<div id="carouselExample" class="carousel slide">';
+                echo '<div class="carousel-inner">'.$items.'</div>';
+                echo '<button class="carousel-control-prev" type="button" data-bs-target="#carouselExample" data-bs-slide="prev"><span class="carousel-control-prev-icon"></span></button>';
+                echo '<button class="carousel-control-next" type="button" data-bs-target="#carouselExample" data-bs-slide="next"><span class="carousel-control-next-icon"></span></button>';
+                echo '</div>';
+            }
+            ?>
       </div>
     </section>
 

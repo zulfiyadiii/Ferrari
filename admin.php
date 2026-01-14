@@ -8,7 +8,6 @@ session_start();
 
 include "koneksi.php";  
 
-//check jika belum ada user yang login arahkan ke halaman login
 if (!isset($_SESSION['username'])) { 
 	header("location:login.php"); 
 } 
@@ -71,6 +70,12 @@ if (!isset($_SESSION['username'])) {
             </li>
             <li class="nav-item">
                 <a class="nav-link" href="admin.php?page=article">Article</a>
+            </li> 
+            <li class="nav-item">
+                <a class="nav-link" href="admin.php?page=galeri">Galeri</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="admin.php?page=user">User</a>
             </li> 
             <li class="nav-item dropdown">
                 <a class="nav-link dropdown-toggle text-danger fw-bold" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
